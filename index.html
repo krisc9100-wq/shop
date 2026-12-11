@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yishi General Merchandise Store | Everyday Home & Lifestyle Essentials</title>
+  <meta name="description" content="Official online catalog of Funan County Yishi Department Store. Quality daily essentials, home organizers, tech accessories, and lifestyle goods with worldwide shipping and PayPal checkout." />
+  <style>
+    :root {
+      --primary: #0f172a;
+      --accent: #0070ba;
+      --accent-hover: #005ea6;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+    .brand span { color: var(--accent); }
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 28px;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    nav a:hover { color: var(--accent); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      padding: 84px 24px;
+      text-align: center;
+    }
+    .hero-inner {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(0, 112, 186, 0.25);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #7dd3fc;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      line-height: 1.2;
+      margin-bottom: 18px;
+      font-weight: 800;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: #cbd5e1;
+      margin-bottom: 32px;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      padding: 14px 32px;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    /* Section Shared */
+    section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 72px 24px;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .section-header h2 {
+      font-size: 1.9rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    .section-header p {
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* Filter Tabs */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+    .filter-btn {
+      padding: 8px 18px;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Products Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12);
+    }
+    .card-img {
+      width: 100%;
+      height: 210px;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .cat-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 4px;
+    }
+    .card-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .sku {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+      flex: 1;
+    }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .price {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .btn-order {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-order:hover { background: var(--accent-hover); }
+
+    /* About & Trust */
+    .about-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 32px;
+    }
+    .feature-item h3 {
+      font-size: 1.1rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .feature-item p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Contact Section */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 40px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px;
+    }
+    .contact-info h3 {
+      font-size: 1.35rem;
+      margin-bottom: 14px;
+      color: var(--primary);
+    }
+    .contact-info p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 20px;
+    }
+    .info-list {
+      list-style: none;
+      font-size: 0.92rem;
+    }
+    .info-list li {
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .info-list strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    input, textarea {
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .form-notice {
+      display: none;
+      background: #ecfdf5;
+      border: 1px solid #10b981;
+      color: #065f46;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary);
+      color: #94a3b8;
+      padding: 48px 24px 32px;
+      font-size: 0.88rem;
+    }
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #1e293b;
+    }
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer-links button {
+      background: none;
+      border: none;
+      color: #cbd5e1;
+      cursor: pointer;
+      font-size: 0.88rem;
+      text-decoration: underline;
+    }
+    .footer-links button:hover { color: #ffffff; }
+    .footer-bottom {
+      max-width: 1180px;
+      margin: 20px auto 0;
+      text-align: center;
+      font-size: 0.82rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal {
+      background: #ffffff;
+      max-width: 640px;
+      width: 100%;
+      max-height: 80vh;
+      overflow-y: auto;
+      border-radius: 12px;
+      padding: 32px;
+      position: relative;
+    }
+    .modal h3 {
+      font-size: 1.35rem;
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+    .modal p {
+      font-size: 0.92rem;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 1.9rem; }
+      .contact-wrapper { grid-template-columns: 1fr; padding: 24px; }
+      nav ul { gap: 16px; font-size: 0.88rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#home" class="brand">YISHI <span>STORE</span></a>
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <div class="hero" id="home">
+    <div class="hero-inner">
+      <div class="badge">Official General Merchandise Catalog • PayPal Accepted</div>
+      <h1>Quality Everyday Essentials & Lifestyle Goods</h1>
+      <p>Curated home organization, consumer tech accessories, office supplies, and travel gear sourced directly for global retail and wholesale buyers.</p>
+      <a href="#products" class="btn-primary">Browse Product Catalog</a>
+    </div>
+  </div>
+
+  <!-- Products -->
+  <section id="products">
+    <div class="section-header">
+      <h2>Featured Department Store Catalog</h2>
+      <p>All items are available for single-piece orders or bulk inquiries via official PayPal Invoice with tracked international shipping.</p>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterProducts('all', this)">All Items (8)</button>
+      <button class="filter-btn" onclick="filterProducts('home', this)">Home & Living</button>
+      <button class="filter-btn" onclick="filterProducts('tech', this)">Tech Accessories</button>
+      <button class="filter-btn" onclick="filterProducts('office', this)">Office & Travel</button>
+    </div>
+
+    <div class="grid" id="productGrid">
+      <!-- Product 1 -->
+      <div class="card" data-category="home">
+        <div class="card-img">
+          <span class="cat-tag">Home & Living</span>
+          <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=600&q=80" alt="Modular Bamboo Desk Organizer" />
+        </div>
+        <div class="card-body">
+          <div class="sku">SKU: YS-HM101</div>
+          <h3 class="card-title">Modular Bamboo Storage Organizer Box</h3>
+          <p class="card-desc">Natural eco-friendly bamboo tray set for kitchen drawers, vanity counters, and workspace organization. Dimensions: 30 × 20 × 6 cm.</p>
+          <div class="card-footer">
+            <span class="price">$24.90</span>
+            <button class="btn-order" onclick="inquireProduct('Modular Bamboo Storage Organizer Box ($24.90)')">Order via PayPal</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="card" data-category="tech">
+        <div class="card-img">
+          <span class="cat-tag">Tech Accessories</span>
+          <img src="https://images.unsplash.com/photo-1586816879360-004f5b0c51e3?auto=format&fit=crop&w=600&q=80" alt="Foldable Aluminum Phone & Tablet Stand" />
+        </div>
+        <div class="card-body">
+          <div class="sku">SKU: YS-TC204</div>
+          <h3 class="card-title">Foldable Aluminum Desk Phone & Tablet Stand</h3>
+          <p class="card-desc">Dual-hinge adjustable angle stand with anti-slip silicone pads. Compatible with 4–12.9 inch smartphones and tablets.</p>
+          <div class="card-footer">
+            <span class="price">$18.50</span>
+            <button class="btn-order" onclick="inquireProduct('Foldable Aluminum Desk Phone & Tablet Stand ($18.50)')">Order via PayPal</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="card" data-category="office">
+        <div class="card-img">
+          <span class="cat-tag">Office & Travel</span>
+          <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80" alt="Water-Resistant Everyday Commuter Backpack" />
+        </div>
+        <div class="card-body">
+          <div class="sku">SKU: YS-TR308</div>
+          <h3 class="card-title">Water-Resistant Commuter Laptop Backpack</h3>
+          <p class="card-desc">Lightweight Oxford fabric daypack featuring a padded 15.6-inch laptop sleeve, hidden anti-theft pocket, and luggage strap.</p>
+          <div class="card-footer">
+            <span class="price">$39.00</span>
+            <button class="btn-order" onclick="inquireProduct('Water-Resistant Commuter Laptop Backpack ($39.00)')">Order via PayPal</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="card" data-category="home">
+        <div class="card-img">
+          <span class="cat-tag">Home & Living</span>
+          <img src="https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=600&q=80" alt="Rechargeable Minimalist LED Desk Lamp" />
+        </div>
+        <div class="card-body">
+          <div class="sku">SKU: YS-HM115</div>
+          <h3 class="card-title">Cordless Touch-Control LED Desk Lamp</h3>
+          <p class="card-desc">3-level stepless brightness dimming with warm/neutral/cool color modes. Built-in 2000mAh USB-C rechargeable battery.</p>
+          <div class="card-footer">
+            <span class="price">$27.50</span>
+            <button class="btn-order" onclick="inquireProduct('Cordless Touch-Control LED Desk Lamp ($27.50)')">Order via PayPal</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="card" data-category="tech">
+        <div class="card-img">
+          <span class="cat-tag">Tech Accessories</span>
+          <img src="https://images.unsplash.com/photo-1615526675159-e248c3021d3f?auto=format&fit=crop&w=600&q=80" alt="3-in-1 Magnetic Wireless Charging Station" />
+        </div>
+        <div class="card-body">
+          <div class="sku">SKU: YS-TC219</div>
+          <h3 class="card-title">3-in-1 Foldable Magnetic Charging Dock</h3>
+          <p class="card-desc">15W fast wireless charging pad designed for Qi-enabled smartphones, wireless earbuds, and smartwatches. Includes 1m braided cable.</p>
+          <div class="card-footer">
+            <span class="price">$34.00</span>
+            <button class="btn-order" onclick="inquireProduct('3-in-1 Foldable Magnetic Charging Dock ($34.00)')">Order via PayPal</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 6 -->
+      <div class="card" data-category="office">
+        <div class="card-img">
+          <span class="cat-tag">Office & Travel</span>
+          <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=600&q=80" alt="Hardcover A5 Dotted Stationery Set" />
+        </div>
+        <div class="card-body">
+          <div class="sku">SKU: YS-OF402</div>
+          <h3 class="card-title">Executive Hardcover A5 Notebook & Pen Set</h3>
+          <p class="card-desc">120gsm fountain-pen friendly ivory paper (192 pages) with PU leather cover, elastic closure band, and metal rollerball pen.</p>
+          <div class="card-footer">
+            <span class="price">$16.80</span>
+            <button class="btn-order" onclick="inquireProduct('Executive Hardcover A5 Notebook & Pen Set ($16.80)')">Order via PayPal</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 7 -->
+      <div class="card" data-category="home">
+        <div class="card-img">
+          <span class="cat-tag">Home & Living</span>
+          <img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=600&q=80" alt="Double-Wall Insulated Stainless Steel Bottle" />
+        </div>
+        <div class="card-body">
+          <div class="sku">SKU: YS-HM128</div>
+          <h3 class="card-title">316 Stainless Steel Vacuum Insulated Flask (500ml)</h3>
+          <p class="card-desc">BPA-free double-wall thermal bottle keeping beverages hot for 12 hours or cold for 24 hours. Leak-proof matte powder finish.</p>
+          <div class="card-footer">
+            <span class="price">$21.00</span>
+            <button class="btn-order" onclick="inquireProduct('316 Stainless Steel Vacuum Insulated Flask ($21.00)')">Order via PayPal</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 8 -->
+      <div class="card" data-category="office">
+        <div class="card-img">
+          <span class="cat-tag">Office & Travel</span>
+          <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=600&q=80" alt="Electronics Cable & Travel Organizer Pouch" />
+        </div>
+        <div class="card-body">
+          <div class="sku">SKU: YS-TR315</div>
+          <h3 class="card-title">Multi-Compartment Tech & Cable Travel Pouch</h3>
+          <p class="card-desc">Compact dual-layer organizer for power banks, adapters, memory cards, and charging cables. Fits easily into carry-on bags.</p>
+          <div class="card-footer">
+            <span class="price">$15.90</span>
+            <button class="btn-order" onclick="inquireProduct('Multi-Compartment Tech & Cable Travel Pouch ($15.90)')">Order via PayPal</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About & Payment -->
+  <section id="about">
+    <div class="section-header">
+      <h2>Why Shop With Yishi General Merchandise</h2>
+      <p>Operated by Funan County Yishi Department Store — committed to transparent pricing, reliable fulfillment, and buyer protection.</p>
+    </div>
+    <div class="about-box">
+      <div class="feature-item">
+        <h3>100% PayPal Protected Checkout</h3>
+        <p>We accept official PayPal payments and PayPal Invoices for both individual orders and wholesale quotes, ensuring full PayPal Buyer Protection on every transaction.</p>
+      </div>
+      <div class="feature-item">
+        <h3>Direct Supply Chain & Quality Check</h3>
+        <p>Every item in our general merchandise catalog undergoes pre-shipment inspection for packaging integrity, material safety, and accurate specifications.</p>
+      </div>
+      <div class="feature-item">
+        <h3>Tracked Worldwide Dispatch</h3>
+        <p>Orders are dispatched within 1–3 business days via DHL, FedEx, UPS, or YunExpress with online tracking numbers provided within 5–10 business days delivery window.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Order Form -->
+  <section id="contact">
+    <div class="section-header">
+      <h2>Request an Order or PayPal Invoice</h2>
+      <p>Select any product above or submit your inquiry below. Our customer service team replies within 24 hours.</p>
+    </div>
+    <div class="contact-wrapper">
+      <div class="contact-info">
+        <h3>Merchant Information</h3>
+        <p>For product inquiries, bulk pricing, or order tracking assistance, reach out to our verified business desk.</p>
+        <ul class="info-list">
+          <li>
+            <strong>Registered Business Name</strong>
+            Funan County Yishi Department Store (阜南县亦时百货店)
+          </li>
+          <li>
+            <strong>Business Registration Number (USCI)</strong>
+            92341225MAKURPKY17
+          </li>
+          <li>
+            <strong>Registered Business Address</strong>
+            Room 666-210, Building 4, Yigao International, Northeast Side of Nanyang Avenue, Lucheng Town, Funan County, Fuyang City, Anhui Province, China
+          </li>
+          <li>
+            <strong>Official Contact Email</strong>
+            <a href="mailto:1730312879@qq.com" style="color: var(--accent);">1730312879@qq.com</a>
+          </li>
+          <li>
+            <strong>Accepted Payment Methods</strong>
+            PayPal, PayPal Invoice (USD / EUR / GBP / CAD / AUD)
+          </li>
+        </ul>
+      </div>
+
+      <form id="orderForm" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label for="buyerName">Full Name *</label>
+          <input type="text" id="buyerName" required placeholder="e.g. John Miller" />
+        </div>
+        <div class="form-group">
+          <label for="buyerEmail">PayPal / Contact Email *</label>
+          <input type="email" id="buyerEmail" required placeholder="e.g. john@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="productField">Selected Product & Quantity *</label>
+          <input type="text" id="productField" required placeholder="e.g. Modular Bamboo Storage Organizer Box - Qty 2" />
+        </div>
+        <div class="form-group">
+          <label for="shippingNote">Shipping Country & Message</label>
+          <textarea id="shippingNote" rows="4" placeholder="Enter your destination country/postal code or custom order notes..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="border:none; cursor:pointer;">Submit Inquiry & Request PayPal Invoice</button>
+        <div class="form-notice" id="formNotice">
+          Thank you! Your inquiry has been received. Our team will contact you at your email address and send an official PayPal Invoice within 24 hours.
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong style="color:#fff;">Funan County Yishi Department Store</strong><br />
+        <span>Official Storefront: shop.adgmv.com • Email: 1730312879@qq.com</span>
+      </div>
+      <div class="footer-links">
+        <button onclick="openModal('privacy')">Privacy Policy</button>
+        <button onclick="openModal('terms')">Terms of Service</button>
+        <button onclick="openModal('shipping')">Shipping & Refund Policy</button>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Funan County Yishi Department Store (阜南县亦时百货店). All Rights Reserved.
+    </div>
+  </footer>
+
+  <!-- Compliance Policy Modal -->
+  <div class="modal-backdrop" id="policyModal" onclick="closeModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    function filterProducts(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function inquireProduct(productText) {
+      const field = document.getElementById('productField');
+      field.value = productText + ' - Qty: 1';
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      field.focus();
+    }
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      document.getElementById('formNotice').style.display = 'block';
+      document.getElementById('orderForm').reset();
+    }
+
+    const policies = {
+      privacy: `
+        <h3>Privacy Policy</h3>
+        <p><strong>Effective Date:</strong> December 2026</p>
+        <p>Funan County Yishi Department Store ("we", "our", or "us") respects your privacy and is committed to protecting personal information collected through shop.adgmv.com.</p>
+        <p><strong>1. Information We Collect:</strong> When you request an invoice or submit an inquiry, we collect your name, email address, shipping destination, and order details solely to process your order and issue PayPal invoices.</p>
+        <p><strong>2. Payment Security:</strong> All payments are processed securely through PayPal. We never store credit card numbers or sensitive financial credentials on our website.</p>
+        <p><strong>3. Contact:</strong> For data access or deletion requests, contact us at 1730312879@qq.com.</p>
+      `,
+      terms: `
+        <h3>Terms of Service</h3>
+        <p><strong>Effective Date:</strong> December 2026</p>
+        <p>By browsing shop.adgmv.com or placing an order with Funan County Yishi Department Store, you agree to the following terms:</p>
+        <p><strong>1. Orders & Pricing:</strong> All prices are listed in US Dollars (USD). Orders are confirmed once the corresponding PayPal Invoice is settled.</p>
+        <p><strong>2. Product Accuracy:</strong> We strive to ensure all product descriptions, dimensions, and specifications are accurate. Minor color variations may occur due to display settings.</p>
+        <p><strong>3. Governing Compliance:</strong> All transactions comply with international e-commerce standards and PayPal Acceptable Use Policies.</p>
+      `,
+      shipping: `
+        <h3>Shipping & Refund Policy</h3>
+        <p><strong>Processing & Delivery Time:</strong> Orders are processed within 1–3 business days after PayPal payment confirmation. Standard tracked international delivery takes 5–10 business days depending on destination.</p>
+        <p><strong>30-Day Return & Refund Guarantee:</strong> If an item arrives damaged, defective, or significantly different from its description, contact 1730312879@qq.com within 30 days of delivery with photo documentation for a full refund or free replacement.</p>
+        <p><strong>Refund Processing:</strong> Approved refunds are issued directly back to your original PayPal account within 2–4 business days.</p>
+      `
+    };
+
+    function openModal(type) {
+      document.getElementById('modalContent').innerHTML = policies[type];
+      document.getElementById('policyModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('policyModal').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
